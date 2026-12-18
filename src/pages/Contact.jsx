@@ -1,18 +1,18 @@
-import React, { Suspense, useRef, useState } from 'react';
+import { Suspense, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { Canvas } from '@react-three/fiber';
 
 import Loader from '../components/Loader';
-
-import Fox from '../models/Fox';
+import Envelope from '../models/Envelope';
 import useAlert from '../hooks/useAlert';
 import Alert from '../components/Alert';
+import BackToTour from '../components/BackToTour';
 
 const Contact = () => {
   const formRef = useRef(null);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [isLoading, setIsLoading] = useState(false);
-  const [currentAnimation, setCurrentAnimation] = useState('idle');
+  const [envelopeState, setEnvelopeState] = useState('idle');
 
   const { alert, showAlert, hideAlert } = useAlert();
 
@@ -23,7 +23,7 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsLoading(true);
-    setCurrentAnimation('hit');
+    setEnvelopeState('sending');
 
     emailjs
       .send(
@@ -40,80 +40,75 @@ const Contact = () => {
       )
       .then(() => {
         setIsLoading(false);
-        showAlert({
-          show: true,
-          text: 'Message sent successfully!',
-          type: 'success',
-        });
-
-        setTimeout(() => {
-          setCurrentAnimation('idle');
-          setForm({ name: '', email: '', message: '' });
-        }, [3000]);
-
+        showAlert({ text: 'Message sent. Thanks, I will be in touch soon.', type: 'success' });
         setForm({ name: '', email: '', message: '' });
+        setTimeout(() => {
+          hideAlert();
+          setEnvelopeState('idle');
+        }, 3000);
       })
       .catch((error) => {
         setIsLoading(false);
-        setCurrentAnimation('idle');
+        setEnvelopeState('idle');
         console.log(error);
-        showAlert({
-          show: true,
-          text: 'I did not recieve your message',
-          type: 'danger',
-        });
+        showAlert({ text: 'Your message could not be sent. Please try again.', type: 'danger' });
+        setTimeout(hideAlert, 4000);
       });
   };
 
-  const handleFocus = () => setCurrentAnimation('walk');
-  const handleBlur = () => setCurrentAnimation('idle');
+  const handleFocus = () => setEnvelopeState((s) => (s === 'sending' ? s : 'typing'));
+  const handleBlur = () => setEnvelopeState((s) => (s === 'sending' ? s : 'idle'));
+
+  const fill = Math.min(1, (form.name.length > 0 ? 0.15 : 0) + form.message.length / 160);
 
   return (
-    <section className="relative flex lg:flex-row flex-col max-container h-[100vh]">
+    <section className="relative max-container flex flex-col gap-10 lg:flex-row lg:items-center">
       {alert.show && <Alert {...alert} />}
 
-      <div className="flex-1 min-w-[50%] flex flex-col">
-        <h1 className="head-text">Get in Touch</h1>
+      <div className="flex-1 min-w-[50%]">
+        <BackToTour />
+        <p className="eyebrow">05 · Contact</p>
+        <h1 className="head-text">Get in touch</h1>
+        <p className="mt-4 max-w-md text-ink-400">
+          Questions, opportunities or collaboration ideas. Send a note and I will reply as soon as I can.
+        </p>
 
-        <form
-          className="w-full flex flex-col gap-7 mt-14"
-          onSubmit={handleSubmit}
-        >
-          <label className="text-black-500 font-semibold">
+        <form ref={formRef} className="mt-10 flex flex-col gap-6" onSubmit={handleSubmit}>
+          <label className="text-sm font-medium text-ink-200">
             Name
             <input
               type="text"
               name="name"
               className="input"
-              placeholder="John"
+              placeholder="Your name"
               required
               value={form.name}
               onChange={handleChange}
               onFocus={handleFocus}
               onBlur={handleBlur}
-            ></input>
+            />
           </label>
-          <label className="text-black-500 font-semibold">
+          <label className="text-sm font-medium text-ink-200">
             Email
             <input
               type="email"
               name="email"
               className="input"
-              placeholder="john@gmail.com"
+              placeholder="you@company.com"
               required
               value={form.email}
               onChange={handleChange}
               onFocus={handleFocus}
               onBlur={handleBlur}
-            ></input>
+            />
           </label>
-          <label className="text-black-500 font-semibold">
-            Your Message
+          <label className="text-sm font-medium text-ink-200">
+            Message
             <textarea
               name="message"
-              rows={4}
+              rows={5}
               className="textarea"
-              placeholder="Let me know how I can help you"
+              placeholder="How can I help?"
               required
               value={form.message}
               onChange={handleChange}
@@ -122,36 +117,20 @@ const Contact = () => {
             />
           </label>
 
-          <button
-            type="submit"
-            className="btn"
-            disabled={isLoading}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
-          >
-            {isLoading ? 'Sending...' : 'Send Message'}
+          <button type="submit" className="btn-primary self-start" disabled={isLoading}>
+            {isLoading ? 'Sending…' : 'Send message'}
           </button>
         </form>
       </div>
 
-      <div className="lg:w-1/2 w-full lg:h-auto md:h-[550px] h-[350px]">
-        <Canvas
-          camera={{
-            position: [0, 0, 5],
-            fov: 75,
-            near: 0.1,
-            far: 1000,
-          }}
-        >
-          <directionalLight intensity={2.5} position={[0, 0, 1]} />
-          <ambientLight intensity={0.5} />
+      <div className="w-full lg:w-1/2 h-[320px] md:h-[460px] lg:h-[560px]">
+        <Canvas shadows camera={{ position: [0, 0.3, 5.2], fov: 45, near: 0.1, far: 100 }}>
+          <ambientLight intensity={0.6} />
+          <directionalLight position={[3, 4, 5]} intensity={2.4} castShadow />
+          <directionalLight position={[-4, 2, -2]} intensity={0.8} color="#ffb072" />
+          <pointLight position={[0, -2, 2]} intensity={4} color="#ff7a2f" distance={6} />
           <Suspense fallback={<Loader />}>
-            <Fox
-              currentAnimation={currentAnimation}
-              position={[0.5, 0.35, 0]}
-              rotation={[12.6, -0.6, 0]}
-              scale={[0.5, 0.5, 0.5]}
-            />
+            <Envelope state={envelopeState} fill={fill} position={[0, -0.2, 0]} />
           </Suspense>
         </Canvas>
       </div>

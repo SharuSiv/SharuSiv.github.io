@@ -2,10 +2,8 @@ import { Html } from '@react-three/drei';
 
 const Loader = () => {
   return (
-    <Html>
-      <div className="flex justify-center items-center">
-        <div className="w-20 h-20 border-2 border-opacity-20 border-blue-500 border-t-blue-500 rounded-full animate-spin"></div>
-      </div>
+    <Html center>
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-accent" />
     </Html>
   );
 };

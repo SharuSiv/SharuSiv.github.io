@@ -1,25 +1,30 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { socialLinks } from '../constants';
 
 const Footer = () => {
-  return (
-    <footer className="footer font-poppins">
-      <hr className="border-slate-200" />
+  const { pathname } = useLocation();
+  // The home page is a full-screen tour with its own controls.
+  if (pathname === '/') return null;
 
-      <div className="footer-container bottom-container">
+  return (
+    <footer className="mx-auto max-w-5xl px-6 sm:px-16 pb-8">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-t border-white/[0.08] pt-6 text-sm text-ink-400">
         <p>
-          © 2024 <strong>Sharujan Sivanandam</strong>. All rights reserved.
+          © {new Date().getFullYear()} <span className="text-ink-200">Sharujan Sivanandam</span>
         </p>
 
-        <div className="flex gap-3 justify-center items-center">
+        <div className="flex items-center gap-2">
           {socialLinks.map((link) => (
-            <Link key={link.name} to={link.link} target="_blank">
-              <img
-                src={link.iconUrl}
-                alt={link.name}
-                className="w-6 h-6 object-contain"
-              />
+            <Link
+              key={link.name}
+              to={link.link}
+              target={link.link.startsWith('http') ? '_blank' : undefined}
+              rel="noopener noreferrer"
+              aria-label={link.name}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/90 transition hover:bg-white"
+            >
+              <img src={link.iconUrl} alt="" className="h-4 w-4 object-contain" />
             </Link>
           ))}
         </div>
