@@ -20,8 +20,45 @@ import python from './python.svg';
 import java from './java.svg';
 import linux from './linux.svg';
 import django from './django.svg';
+import car from './car.svg';
+import csharp from './csharp.svg';
+import c from './c.svg';
+import cplusplus from './cplusplus.svg';
+import dotnet from './dotnet.svg';
+import express from './express.svg';
+import api from './api.svg';
+import php from './php.svg';
+import sql from './sql.svg';
+import oracle from './oracle.svg';
+import sqlserver from './sqlserver.svg';
+import mysql from './mysql.svg';
+import threejs from './threejs.svg';
+import tensorflow from './tensorflow.svg';
+import azure from './azure.svg';
+import azuredevops from './azuredevops.svg';
+import googlecloud from './googlecloud.svg';
+import powerbi from './powerbi.svg';
+import agile from './agile.svg';
 
 export {
+  csharp,
+  c,
+  cplusplus,
+  dotnet,
+  express,
+  api,
+  php,
+  sql,
+  oracle,
+  sqlserver,
+  mysql,
+  threejs,
+  tensorflow,
+  azure,
+  azuredevops,
+  googlecloud,
+  powerbi,
+  agile,
   css,
   git,
   github,
@@ -44,4 +81,5 @@ export {
   java,
   linux,
   django,
+  car,
 };

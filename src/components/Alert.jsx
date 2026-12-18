@@ -1,22 +1,14 @@
-import React from 'react';
-
 const Alert = ({ type, text }) => {
+  const ok = type !== 'danger';
   return (
-    <div className="absolute top-10 left-0 right-0 flex justify-center items-center">
+    <div className="fixed top-24 inset-x-0 z-40 flex justify-center px-4" role="alert">
       <div
-        className={`${
-          type === 'danger' ? 'bg-red-800' : 'bg-blue-800'
-        } p-2 text-indigo-100 flex lg:inline-flex items-center`}
-        role="alert"
+        className={`flex items-center gap-3 rounded-full border px-4 py-2 text-sm backdrop-blur-md ${
+          ok ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-100' : 'border-red-400/30 bg-red-500/10 text-red-100'
+        }`}
       >
-        <p
-          className={`${
-            type === 'danger' ? 'bg-red-500' : 'bg-blue-500'
-          } flex rounded-full uppercase px-2 py-1 font-semibold mr-3 text-xs`}
-        >
-          {type === 'danger' ? 'Failed' : 'Success'}
-        </p>
-        <p className="mr-2 text-left">{text}</p>
+        <span className={`h-2 w-2 rounded-full ${ok ? 'bg-emerald-400' : 'bg-red-400'}`} />
+        {text}
       </div>
     </div>
   );

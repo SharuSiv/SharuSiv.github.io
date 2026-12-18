@@ -1,112 +1,68 @@
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from 'react-vertical-timeline-component';
-import 'react-vertical-timeline-component/style.min.css';
-
-import { skills, experiences } from '../constants';
+import { skills, education } from '../constants';
 import CTA from '../components/CTA';
+import BackToTour from '../components/BackToTour';
 
 const About = () => {
   return (
     <section className="max-container">
+      <BackToTour />
+      <p className="eyebrow">02 · About</p>
       <h1 className="head-text">
-        Hello I'm{' '}
-        <span className="blue-gradient_text font-semibold drop-shadow">
-          Sharujan
-        </span>
+        Hello, I&apos;m <span className="accent-text">Sharujan</span>
       </h1>
 
-      <div className="mt-5 flex flex-col gap-3 text-slate-500">
-        <p>
-          {' '}
-          3rd year Software Engineering student based in Canada, studying at
-          Ontario Tech University.
-        </p>
-      </div>
+      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-400">
+        Software Engineering student at Ontario Tech University and Lead Systems Analyst based in
+        Ontario, Canada. I lead production support for public-sector financial systems, and I build
+        software across the stack, from full-stack .NET apps to AI agents and IoT fault detection.
+      </p>
 
-      <div className="py-10 flex flex-col">
-        <h3 className="subhead-text">My Skills</h3>
+      <div className="mt-16">
+        <h2 className="subhead-text">Skills</h2>
+        <p className="mt-2 text-ink-400">Languages, frameworks and tools I work with.</p>
 
-        <div className="mt-16 flex flex-wrap gap-12">
+        <div className="mt-10 grid grid-cols-3 gap-x-6 gap-y-10 sm:grid-cols-5">
           {skills.map((skill) => (
-            <div className="block-container w-20 h-20">
-              <div className="btn-back rounded-xl" />
-              <div className="btn-front rounded-xl flex justified-center items-center">
-                <img
-                  src={skill.imageUrl}
-                  alt={skill.name}
-                  className="w-1/2 h-1/2 object-contain"
-                />
+            <div key={skill.name} className="flex flex-col items-center gap-3">
+              <div className="block-container w-20 h-20">
+                <div className="btn-back rounded-xl" />
+                <div className="btn-front rounded-xl flex justify-center items-center">
+                  {skill.imageUrl ? (
+                    <img src={skill.imageUrl} alt="" className="w-1/2 h-1/2 object-contain" />
+                  ) : (
+                    <span className="font-mono text-sm font-semibold text-ink-200">{skill.label}</span>
+                  )}
+                </div>
               </div>
+              <span className="text-xs text-ink-400">{skill.name}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="py-16">
-        <h3 className="subhead-text">Work Experience</h3>
+      <div className="mt-20">
+        <h2 className="subhead-text">Education</h2>
+        <div className="card mt-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="font-display text-lg font-semibold text-white">{education.degree}</h3>
+            <span className="font-mono text-xs text-ink-400">{education.date}</span>
+          </div>
+          <p className="mt-1 font-medium text-ink-200">{education.school}</p>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-ink-500">
+            Relevant coursework
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {education.coursework.map((c) => (
+              <li
+                key={c}
+                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-ink-300"
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <div className="mt-5 flex flex-col gap-3 text-slate-500">
-        <p>
-          As a passionate and motivated tech enthusiast actively seeking
-          valuable work experiences, my career path has been shaped by hands-on
-          projects and comprehensive coursework. Please refer to my projects and
-          other sections for more.
-        </p>
-      </div>
-
-      <div className="mt-12 flex">
-        <VerticalTimeline>
-          {experiences.map((experience) => (
-            <VerticalTimelineElement
-              key={experience.company_name}
-              date={experience.date}
-              icon={
-                <div className="flex justify-center items-center w-full h-full">
-                  <img
-                    src={experience.icon}
-                    alt={experience.company_name}
-                    className="w-[60%] h-[60%] object-contain"
-                  />
-                </div>
-              }
-              iconStyle={{ background: experience.iconBg }}
-              contentStyle={{
-                borderBottom: '8px',
-                borderStyle: 'solid',
-                borderBottomColor: experience.iconBg,
-                boxShadow: 'none',
-              }}
-            >
-              <div>
-                <h3 className="text-black text-xl font-poppins font-semibold">
-                  {experience.title}
-                </h3>
-                <p
-                  className="text-black-500 font-medium font-base"
-                  style={{ margin: 0 }}
-                >
-                  {experience.company_name}
-                </p>
-              </div>
-
-              <ul className="my-5 list-disc ml-5 space-y-2">
-                {experience.points.map((point, index) => (
-                  <li
-                    key={`experience-${index}`}
-                    className="text-black-500/50 font-normal pl-1 text-sm"
-                  >
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </VerticalTimelineElement>
-          ))}
-        </VerticalTimeline>
-      </div>
-
-      <hr className="border-slate-200" />
 
       <CTA />
     </section>

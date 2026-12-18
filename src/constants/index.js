@@ -19,6 +19,25 @@ import {
   python,
   django,
   linux,
+  car,
+  csharp,
+  c,
+  cplusplus,
+  dotnet,
+  express,
+  api,
+  php,
+  sql,
+  oracle,
+  sqlserver,
+  mysql,
+  threejs,
+  tensorflow,
+  azure,
+  azuredevops,
+  googlecloud,
+  powerbi,
+  agile,
 } from '../assets/icons';
 
 export const skills = [
@@ -79,7 +98,7 @@ export const skills = [
   },
   {
     imageUrl: java,
-    name: 'java',
+    name: 'Java',
     type: 'Backend',
   },
   {
@@ -97,23 +116,226 @@ export const skills = [
     name: 'Linux',
     type: 'Operating System',
   },
+  {
+    imageUrl: csharp,
+    name: 'C#',
+    type: 'Backend',
+  },
+  {
+    imageUrl: c,
+    name: 'C',
+    type: 'Language',
+  },
+  {
+    imageUrl: cplusplus,
+    name: 'C++',
+    type: 'Language',
+  },
+  {
+    imageUrl: dotnet,
+    name: 'ASP.NET',
+    type: 'Backend',
+  },
+  {
+    imageUrl: express,
+    name: 'Express.js',
+    type: 'Backend',
+  },
+  {
+    imageUrl: api,
+    name: 'REST APIs',
+    type: 'Backend',
+  },
+  {
+    imageUrl: php,
+    name: 'PHP',
+    type: 'Backend',
+  },
+  {
+    imageUrl: sql,
+    name: 'SQL',
+    type: 'Database',
+  },
+  {
+    imageUrl: oracle,
+    name: 'PL/SQL',
+    type: 'Database',
+  },
+  {
+    imageUrl: sqlserver,
+    name: 'SQL Server',
+    type: 'Database',
+  },
+  {
+    imageUrl: mysql,
+    name: 'MySQL',
+    type: 'Database',
+  },
+  {
+    imageUrl: threejs,
+    name: 'Three.js',
+    type: 'Frontend',
+  },
+  {
+    imageUrl: tensorflow,
+    name: 'TensorFlow',
+    type: 'AI',
+  },
+  {
+    imageUrl: azure,
+    name: 'Azure',
+    type: 'Cloud',
+  },
+  {
+    imageUrl: azuredevops,
+    name: 'Azure DevOps',
+    type: 'DevOps',
+  },
+  {
+    imageUrl: googlecloud,
+    name: 'Google Cloud',
+    type: 'Cloud',
+  },
+  {
+    imageUrl: powerbi,
+    name: 'Power BI',
+    type: 'Analytics',
+  },
+  {
+    imageUrl: agile,
+    name: 'Agile',
+    type: 'Process',
+  },
 ];
 
+// Newest first. `initials` is shown in the timeline badge.
 export const experiences = [
-  // {
-  //   title: 'React Native Developer',
-  //   company_name: 'Tesla',
-  //   icon: tesla,
-  //   iconBg: '#fbc3bc',
-  //   date: 'Jan 2021 - Feb 2022',
-  //   points: [
-  //     'Developing and maintaining web applications using React.js and other related technologies.',
-  //     'Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.',
-  //     'Implementing responsive design and ensuring cross-browser compatibility.',
-  //     'Participating in code reviews and providing constructive feedback to other developers.',
-  //   ],
-  // },
+  {
+    title: 'Lead Systems Analyst',
+    company_name: 'Ministry of Public and Business Service Delivery and Procurement',
+    initials: 'PB',
+    iconBg: '#1b2333',
+    date: 'Jun 2026 - Present',
+    meta: 'Contract, full-time · Oshawa, ON · On-site',
+    points: [
+      'Lead production support operations: triaging incidents, assessing resolution options, and recommending fixes and operational workarounds.',
+      'Manage testing and regression cycles by allocating work, coordinating resources, and ensuring testing is completed across internal and downstream teams.',
+      'Work directly with clients as the production support lead, communicating active issues, risks, resolutions, and operational updates.',
+      'Partner with management and senior stakeholders to develop and improve production support processes, controls, and procedures.',
+      'Coordinate proactive safeguards, including service and backend health checks and monitoring inbound/outbound processing to catch stuck or failed transactions.',
+    ],
+  },
+  {
+    title: 'Software Developer Intern',
+    company_name: 'Riipen · FuturePath Program',
+    initials: 'RI',
+    iconBg: '#24203a',
+    date: 'May 2026 - Aug 2026',
+    meta: 'Internship · Remote · EMA Money nonprofit donation platform',
+    points: [
+      'Built donor and donation management features end to end with Blazor WebAssembly (C#/.NET), Azure Functions, and SQL Server, from schema changes and stored procedures to REST endpoints and UI.',
+      'Secured write endpoints against multi-tenant data leakage by deriving organization and user identity from the authenticated session instead of client-supplied values.',
+      'Diagnosed and fixed defects that were silently discarding user data, including a dependency-injection fault and a mismatched API response contract.',
+      'Wrote xUnit unit and integration tests and authored idempotent SQL migration scripts with documented deployment sequencing.',
+      'Redesigned the duplicate-donor workflow and worked through pull requests and code review with a senior engineer.',
+    ],
+  },
+  {
+    title: 'Production Support Analyst',
+    company_name: 'Ministry of Public and Business Service Delivery and Procurement',
+    initials: 'PB',
+    iconBg: '#1b2333',
+    date: 'Sep 2024 - Jun 2026',
+    meta: 'Contract, full-time · Oshawa, ON · On-site',
+    points: [
+      'Triaged production support tickets from Revenue and Data Processing teams, investigating application and operational issues to find root cause and ownership.',
+      'Developed workarounds and operational fixes to keep critical data processing on schedule while longer-term resolutions were investigated.',
+      'Escalated application defects to external vendors with investigative findings and supported permanent fixes.',
+      'Coordinated testing with downstream partners and supported day-to-day operations, issue prioritization, and resolution.',
+    ],
+  },
+  {
+    title: 'AI Intern',
+    company_name: 'Natural Experts',
+    initials: 'NE',
+    iconBg: '#1f2a26',
+    date: 'Jan 2025 - Apr 2025',
+    meta: 'Contract, part-time · Pickering, ON · Remote',
+    points: [
+      'Engineered and deployed AI voice and chat agents that help Shopify store owners with team training, customer engagement, and business insights.',
+      'Contributed to the AI deployment and optimization strategy, improving model performance and engagement by 20%.',
+      'Led prompt engineering to shape agent behaviour for clarity, intent alignment, and a domain-specific tone across store operations.',
+      'Designed custom prompts and conversation flows from client use cases so agents could answer accurately on specialised business knowledge.',
+      'Built edit-logging and version control for agent reliability, contributing to a 10% increase in customer satisfaction.',
+      'Worked with the product team to embed business logic into conversations, such as explaining performance trends and guiding setup.',
+    ],
+  },
+  {
+    title: 'Junior Developer / Junior Systems Analyst',
+    company_name: 'Ministry of Public and Business Service Delivery and Procurement',
+    initials: 'PB',
+    iconBg: '#1b2333',
+    date: 'Sep 2024 - Aug 2025',
+    meta: 'Co-op · Hybrid',
+    points: [
+      'Led end-to-end testing and deployment cycles (QA, UAT, regression, smoke, and E2E) for a financial system that transfers millions of dollars across ministries, contributing to 80% of QA test completion.',
+      'Diagnosed production issues by analysing logs, database queries, and system flows across distributed systems, then fixed or escalated them.',
+      'Transitioned into a production support lead role, managing daily client communication and triaging live issues through eSMT.',
+      'Authored technical documentation and specifications that translated legacy system behaviour into requirements for modernized platforms.',
+      'Led QA testing for RIDE-TI, a machine-learning document processing solution for cheques, vouchers, and forms: wrote and ran test scripts, analysed discrepancies, and verified vendor fixes.',
+      'Automated defect reporting with Python and Selenium scripts that produce daily ticket summaries and progress statistics.',
+      'Used Azure DevOps for continuous integration and testing workflows.',
+      'Kept the team and vendors aligned through SharePoint and Microsoft Office for timely issue resolution.',
+    ],
+  },
+  {
+    title: 'Software Developer Intern · Fault Detection',
+    company_name: 'Brilliant Catalyst',
+    initials: 'BC',
+    iconBg: '#2e2118',
+    date: 'Jan 2024 - Apr 2025',
+    meta: 'Internship · Toronto, ON · Remote',
+    points: [
+      'Built a Fault Detection and Diagnostics (FDD) system that proactively identifies refrigeration inefficiencies across restaurant and grocery chains.',
+      'Wrote AXON scripts on existing IoT infrastructure to make use of sensor data from equipment across many store locations.',
+      'Translated temperature thresholds, energy usage patterns, and refrigerant safety requirements from stakeholders into fault rules.',
+      'Applied Project Haystack standards to label and manage data points for diagnostics.',
+      'Plugged fault logic into a real-time equipment monitoring UI used by store managers, enabling instant alerts for food safety and compliance.',
+    ],
+  },
+  {
+    title: 'Software Developer Intern · WIL Program',
+    company_name: 'Brilliant Catalyst',
+    initials: 'BC',
+    iconBg: '#2e2118',
+    date: 'Dec 2023 - Apr 2024',
+    meta: 'Contract, full-time · Oshawa, ON',
+    points: [
+      'Developed, tested, and shipped PHP quiz code integrated with MathJax and LaTeX for richer math rendering.',
+      'Worked across the full development cycle (testing, development, and deployment) with regular updates to supervisors.',
+      'Kept code maintainable with templated quiz questions and XAMPP servers for deployment testing.',
+    ],
+  },
 ];
+
+export const education = {
+  degree: 'Bachelor of Engineering (Honours), Software Engineering',
+  school: 'Ontario Tech University',
+  date: 'Expected June 2027',
+  coursework: [
+    'Data Structures & Algorithms',
+    'Design and Analysis of Algorithms',
+    'Software Design & System Architecture',
+    'Operating Systems',
+    'Systems Programming',
+    'Computer Networks',
+    'Data Management Systems',
+    'Software Quality',
+    'Software Project Management',
+    'Intro to AI Systems',
+    'Digital Systems',
+  ],
+};
 
 export const socialLinks = [
   {
@@ -135,11 +357,61 @@ export const socialLinks = [
 
 export const projects = [
   {
+    iconUrl: linkedin,
+    theme: 'btn-back-blue',
+    name: 'Ascend Together',
+    award: 'Digital Innovation Case Competition · Top 7 finalist',
+    description:
+      'Full-stack app that builds a LinkedIn network graph from user-uploaded data, weights each connection to find the best referral paths into a target field, and includes an AI chatbot assistant. Shipped with CI/CD pipelines.',
+    tags: ['Full-stack', 'Graph algorithms', 'AI chatbot', 'CI/CD'],
+    link: 'https://ascend-together.vercel.app/',
+    linkText: 'Open the app',
+  },
+  {
+    iconUrl: react,
+    theme: 'btn-back-green',
+    name: 'NoteEase',
+    award: 'GDSC Hacks 2024 · AI in Education Award',
+    description:
+      'AI-driven note-taking system built on the MERN stack, using the Google Gemini API, TensorFlow, and speech-to-text. I contributed to the end-to-end AI strategy and model deployment.',
+    tags: ['MERN', 'Gemini API', 'TensorFlow', 'Speech-to-text'],
+    link: 'https://shorturl.at/ZEsiU',
+    linkText: 'Project details',
+    repo: 'https://github.com/SharuSiv/GDSC_Hacks2024',
+  },
+  {
+    iconUrl: linux,
+    theme: 'btn-back-pink',
+    name: 'Rental Housing Management System',
+    description:
+      'LAMP-stack system for managing rental housing. Designed the architecture, ERD schema, normalization strategy, and PHP module specs, then built the backend data flows, SQL views, and reporting dashboards.',
+    tags: ['Linux', 'Apache', 'MySQL', 'PHP'],
+  },
+  {
+    iconUrl: car,
+    theme: 'btn-back-red',
+    name: '3D Portfolio Walkthrough',
+    description:
+      'This site. An interactive 3D tour built with React Three Fiber: a procedurally modelled Nissan Kicks drives around a laptop and stops at each section, with hold-to-drive controls, animated camera work, and a live-typing laptop screen.',
+    tags: ['React', 'Three.js', 'React Three Fiber', 'Tailwind CSS'],
+    link: 'https://github.com/SharuSiv/SharuSiv.github.io',
+  },
+  {
+    iconUrl: python,
+    theme: 'btn-back-blue',
+    name: 'Harvard CS50 AI Projects',
+    description:
+      'Projects from Harvard\'s CS50 Introduction to AI with Python, including Degrees, which finds the shortest connection between two actors with breadth-first search, and an unbeatable Tic-Tac-Toe bot using adversarial minimax search.',
+    tags: ['Python', 'Search algorithms', 'Minimax'],
+    link: 'https://github.com/SharuSiv/HarvardCS50AI',
+  },
+  {
     iconUrl: snapgram,
     theme: 'btn-back-red',
     name: 'Python Automated Instagram Bot',
     description:
       'Built an automated instagram bot that automatically replies to messages and follows user given an account, and a set of messages.',
+    tags: ['Python', 'Selenium'],
     link: 'https://github.com/SharuSiv/SeleniumAutomatedInstaBot',
   },
   {
@@ -148,6 +420,7 @@ export const projects = [
     name: 'Number Systems Programmer Calculator',
     description:
       'A Number Systems Converter Calculator. Can interchangeably convert Binary, Hexadecimal, Octal, and Decimal Numbers.',
+    tags: ['C++'],
     link: 'https://github.com/SharuSiv/c--programming-calculator',
   },
 ];
